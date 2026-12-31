@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giantcat is coming soon</title>
+<meta name="description" content="Make your website, take bookings and bring customers back, all from your phone. Giantcat is coming soon.">
+<meta name="theme-color" content="#176b57">
+<link rel="canonical" href="https://giantcat.ai/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giantcat.ai/">
+<meta property="og:title" content="Giantcat is coming soon">
+<meta property="og:description" content="Make your website, take bookings and bring customers back, all from your phone.">
+<meta property="og:image" content="https://giantcat.ai/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#176b57;color:#fbf8f0;font:400 clamp(18px,1.5vw,22px)/1.5 Outfit,ui-rounded,system-ui,sans-serif;color-scheme:dark}
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 4vw;max-width:1500px;margin:auto;
+  padding:clamp(24px,4vw,56px) max(6vw,24px,env(safe-area-inset-right)) 0 max(6vw,24px,env(safe-area-inset-left))}
+.name{display:block;width:clamp(140px,14vw,200px);height:auto;grid-column:1}
+.words{align-self:center;padding:32px 0 clamp(64px,12vh,140px);grid-column:1}
+h1{font-size:clamp(46px,6.6vw,104px);line-height:1;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+p{margin-top:clamp(18px,2vw,28px);max-width:25em;text-wrap:pretty}
+.cat{grid-column:2;grid-row:1/3;align-self:end;justify-self:end;display:block;width:auto;height:auto;max-width:100%;max-height:min(88vh,1100px)}
+main{grid-template-rows:auto 1fr}
+@media(max-width:760px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+  .words{padding:clamp(36px,8vh,72px) 0 36px}
+  .cat{grid-column:1;grid-row:3;justify-self:center;max-width:min(100%,420px);max-height:56vh}
+}
+@media(max-height:480px) and (min-width:761px){.words{padding:16px 0 24px}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<main>
+  <img class="name" src="giantcat.webp" width="720" height="183" alt="Giantcat">
+  <div class="words">
+    <h1>Coming soon.</h1>
+    <p>Make your website, take bookings and bring customers back, all from your phone. Giantcat is made for small businesses.</p>
+  </div>
+  <img class="cat" src="cat.webp" width="1183" height="1400" alt="A big, smiling cat with a curled tail">
+</main>
+</body>
+</html>
