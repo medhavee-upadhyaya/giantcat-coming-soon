@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Giantcat is coming soon</title>
-<meta name="description" content="Make your website, take bookings and bring customers back, all from your phone. Giantcat is coming soon.">
+<title>GiantCat is coming soon</title>
+<meta name="description" content="Build your website and run your front desk from your phone, with an AI receptionist in English and Spanish. GiantCat is coming soon.">
 <meta name="theme-color" content="#176b57">
 <link rel="canonical" href="https://giantcat.ai/">
 <link rel="icon" href="icon.png">
@@ -12,8 +12,8 @@
 <link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://giantcat.ai/">
-<meta property="og:title" content="Giantcat is coming soon">
-<meta property="og:description" content="Make your website, take bookings and bring customers back, all from your phone.">
+<meta property="og:title" content="When you can’t pick up, GiantCat can.">
+<meta property="og:description" content="Build your website and run your front desk from your phone, with an AI receptionist in English and Spanish. Coming soon.">
 <meta property="og:image" content="https://giantcat.ai/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -25,13 +25,31 @@ main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1
   padding:clamp(24px,4vw,56px) max(6vw,24px,env(safe-area-inset-right)) 0 max(6vw,24px,env(safe-area-inset-left))}
 .name{display:block;width:clamp(140px,14vw,200px);height:auto;grid-column:1}
 .words{align-self:center;padding:32px 0 clamp(64px,12vh,140px);grid-column:1}
-h1{font-size:clamp(46px,6.6vw,104px);line-height:1;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.soon{margin:0 0 clamp(14px,1.6vw,22px);font-weight:600;font-size:clamp(15px,1.1vw,17px);letter-spacing:.08em;text-transform:uppercase;color:#cfe3d6}
+h1{font-size:clamp(40px,5vw,80px);line-height:1.04;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 p{margin-top:clamp(18px,2vw,28px);max-width:25em;text-wrap:pretty}
+form{margin-top:clamp(24px,2.6vw,36px);max-width:30em}
+label{display:block;font-weight:500;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,button{font:inherit;min-height:54px;border-radius:14px;border:2px solid #fbf8f0}
+input[type=email]{flex:1 1 13em;min-width:0;padding:0 18px;background:#fbf8f0;color:#12382d}
+input::placeholder{color:#5d7a70}
+button{flex:0 0 auto;padding:0 24px;background:#12382d;border-color:#12382d;color:#fbf8f0;font-weight:600;cursor:pointer}
+button:hover{background:#0c2a21;border-color:#0c2a21}
+button:disabled{opacity:.7;cursor:default}
+:focus-visible{outline:3px solid #fbf8f0;outline-offset:3px}
+.small{margin-top:12px;font-size:16px;color:#dcebe2}
+.trap{position:absolute;left:-9999px}
+.note{display:none;margin-top:14px;font-weight:500}
+.note:target,.note.on{display:block}
+.done{margin-top:clamp(24px,2.6vw,36px);font-size:1.15em;font-weight:600}
+form:has(~ #joined:target),form.gone{display:none}
 .cat{grid-column:2;grid-row:1/3;align-self:end;justify-self:end;display:block;width:auto;height:auto;max-width:100%;max-height:min(88vh,1100px)}
 main{grid-template-rows:auto 1fr}
 @media(max-width:760px){
   main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
   .words{padding:clamp(36px,8vh,72px) 0 36px}
+  form button{flex:1 1 100%}
   .cat{grid-column:1;grid-row:3;justify-self:center;max-width:min(100%,420px);max-height:56vh}
 }
 @media(max-height:480px) and (min-width:761px){.words{padding:16px 0 24px}h1{font-size:44px}}
@@ -39,10 +57,11 @@ main{grid-template-rows:auto 1fr}
 </head>
 <body>
 <main>
-  <img class="name" src="giantcat.webp" width="720" height="183" alt="Giantcat">
+  <img class="name" src="giantcat.webp" width="720" height="183" alt="GiantCat">
   <div class="words">
-    <h1>Coming soon.</h1>
-    <p>Make your website, take bookings and bring customers back, all from your phone. Giantcat is made for small businesses.</p>
+    <p class="soon">Coming soon</p>
+    <h1>When you can’t pick up, GiantCat can.</h1>
+    <p>Build your website and run your front desk from your phone. Teach GiantCat your hours, prices, and services. Your AI receptionist answers calls in English and Spanish and sends booking requests to your inbox for approval.</p>
   </div>
   <img class="cat" src="cat.webp" width="1183" height="1400" alt="A big, smiling cat with a curled tail">
 </main>
