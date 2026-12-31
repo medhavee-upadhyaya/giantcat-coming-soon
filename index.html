@@ -36,6 +36,10 @@ input[type=email]{flex:1 1 13em;min-width:0;padding:0 18px;background:#fbf8f0;co
 input::placeholder{color:#5d7a70}
 button{flex:0 0 auto;padding:0 24px;background:#12382d;border-color:#12382d;color:#fbf8f0;font-weight:600;cursor:pointer}
 button:hover{background:#0c2a21;border-color:#0c2a21}
+#open{display:none;margin-top:clamp(26px,2.8vw,40px);min-height:64px;padding:0 36px;border-radius:18px;background:#fbf8f0;border-color:#fbf8f0;color:#12382d;font-size:1.15em}
+#open:hover{background:#fff;border-color:#fff}
+.closed #open{display:block}
+.closed form{display:none}
 button:disabled{opacity:.7;cursor:default}
 :focus-visible{outline:3px solid #fbf8f0;outline-offset:3px}
 .small{margin-top:12px;font-size:16px;color:#dcebe2}
@@ -50,6 +54,7 @@ main{grid-template-rows:auto 1fr}
   main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
   .words{padding:clamp(36px,8vh,72px) 0 36px}
   form button{flex:1 1 100%}
+  #open{width:100%}
   .cat{grid-column:1;grid-row:3;justify-self:center;max-width:min(100%,420px);max-height:56vh}
 }
 @media(max-height:480px) and (min-width:761px){.words{padding:16px 0 24px}h1{font-size:44px}}
@@ -62,8 +67,55 @@ main{grid-template-rows:auto 1fr}
     <p class="soon">Coming soon</p>
     <h1>When you can’t pick up, GiantCat can.</h1>
     <p>Build your website and run your front desk from your phone. Teach GiantCat your hours, prices, and services. Your AI receptionist answers calls in English and Spanish and sends booking requests to your inbox for approval.</p>
+<!--waitlist-->
+    <button id="open" type="button">Join the waitlist</button>
+    <form id="waitlist" action="/api/waitlist" method="post">
+      <label for="email">Your email</label>
+      <div class="row">
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@yourshop.com" required>
+        <button>Join the waitlist</button>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="note" id="email-problem" role="alert"></p>
+      <p class="small">We’ll only email you about GiantCat opening.</p>
+    </form>
+    <p class="note" id="busy" role="alert">That was a lot of tries. Please wait a minute and try again.</p>
+    <p class="note" id="problem" role="alert">That didn’t go through. Please try again.</p>
+    <p class="note done" id="joined" role="status" tabindex="-1">You’re on the list. We’ll email you when GiantCat opens.</p>
+<!--/waitlist-->
   </div>
   <img class="cat" src="cat.webp" width="1183" height="1400" alt="A big, smiling cat with a curled tail">
 </main>
+<!--waitlist-->
+<script>
+const form = document.getElementById('waitlist'), note = document.getElementById('email-problem'), button = form.querySelector('button');
+// The email box waits behind one button; without this script it is simply always there.
+const panel = document.querySelector('.words');
+if (!location.hash) panel.classList.add('closed');
+document.getElementById('open').addEventListener('click', () => { panel.classList.remove('closed'); form.elements.email.focus(); });
+const words = {
+  email: 'Please check your email address.',
+  busy: 'That was a lot of tries. Please wait a minute and try again.',
+  problem: 'That didn’t go through. Please try again.',
+};
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  note.classList.remove('on');
+  button.disabled = true; button.textContent = 'Joining…';
+  let result = 'problem';
+  try {
+    const reply = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), headers: { accept: 'application/json' } });
+    result = (await reply.json()).result;
+  } catch {}
+  button.disabled = false; button.textContent = 'Join the waitlist';
+  if (result === 'joined') {
+    const joined = document.getElementById('joined');
+    form.classList.add('gone'); joined.classList.add('on'); joined.focus();
+  } else {
+    note.textContent = words[result] || words.problem; note.classList.add('on');
+  }
+});
+</script>
+<!--/waitlist-->
 </body>
 </html>
